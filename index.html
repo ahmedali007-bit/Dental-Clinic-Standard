@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Multispeciality Dental Clinic | Dr. ABC Sharma</title>
+    <!-- Font Awesome Icons (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e2d3a;
+            line-height: 1.5;
+        }
+        /* utility */
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .col {
+            flex: 1 1 300px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #1d6f7c;
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: #0f525c;
+        }
+        .subtitle {
+            color: #1d6f7c;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        /* header */
+        header {
+            padding: 1rem 0;
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1d6f7c;
+            text-decoration: none;
+            line-height: 1.2;
+        }
+        .logo span {
+            font-size: 1rem;
+            font-weight: 400;
+            display: block;
+            color: #4a5f6b;
+        }
+        .nav {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #2c4050;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav a:hover {
+            color: #1d6f7c;
+        }
+        .menu-btn {
+            display: none;
+        }
+        /* hero */
+        .hero {
+            background: #f5f9fc;
+            padding: 3rem 0;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1 1 45%;
+        }
+        .hero-image {
+            flex: 1 1 45%;
+            position: relative;
+        }
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+        }
+        .rating-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1d2d3a;
+            line-height: 1;
+        }
+        .stars {
+            color: #f8b84a;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+        }
+        .review-count {
+            color: #5f6c7a;
+            font-size: 0.9rem;
+        }
+        .floating-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            position: absolute;
+        }
+        .card-1 {
+            top: 10%;
+            right: -20px;
+        }
+        .card-2 {
+            bottom: 10%;
+            left: -20px;
+        }
+        .floating-card i {
+            font-size: 2.5rem;
+            color: #1d6f7c;
+        }
+        /* appointment section */
+        .appointment-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #f5f9fc;
+            border-radius: 40px;
+            padding: 3rem;
+        }
+        .appointment-form {
+            flex: 1 1 45%;
+        }
+        .appointment-info {
+            flex: 1 1 45%;
+            background: #1d6f7c;
+            border-radius: 30px;
+            padding: 2rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #d0dee8;
+            border-radius: 60px;
+            margin-bottom: 1rem;
+            font-family: inherit;
+        }
+        select.form-control {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23333" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1.5rem center;
+            background-size: 16px;
+        }
+        /* about */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        .about-images {
+            flex: 1 1 40%;
+            display: flex;
+            gap: 1rem;
+        }
+        .about-images .col1 {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .about-images img {
+            width: 100%;
+            border-radius: 20px;
+        }
+        .about-text {
+            flex: 1 1 50%;
+        }
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+        .service-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-list li i {
+            color: #1d6f7c;
+        }
+        /* why choose */
+        .why-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        .why-text {
+            flex: 1 1 45%;
+        }
+        .why-images {
+            flex: 1 1 45%;
+            display: flex;
+            gap: 1rem;
+        }
+        .feature-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            margin-bottom: 1rem;
+        }
+        /* services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+            transition: 0.2s;
+            border: 1px solid #ecf3f8;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+        }
+        .service-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+        }
+        .service-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        /* faq accordion */
+        .accordion-item {
+            border-bottom: 1px solid #e0ecf2;
+        }
+        .accordion-title {
+            padding: 1.2rem 0;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-title i {
+            transition: 0.3s;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-left: 1rem;
+            color: #4f6573;
+        }
+        .accordion-content.show {
+            max-height: 300px;
+            padding-bottom: 1.2rem;
+        }
+        /* testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+        }
+        .testimonial-card .stars {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        /* footer */
+        footer {
+            background: #14242e;
+            color: #b0c7d4;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+        .footer a {
+            color: #b0c7d4;
+            text-decoration: none;
+        }
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #1e3845;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 0.5rem;
+            color: white;
+        }
+        .subfooter {
+            text-align: center;
+            border-top: 1px solid #1f3845;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+        }
+        /* floating WhatsApp button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .whatsapp-btn {
+            background: #25D366; /* WhatsApp green */
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            color: white;
+            font-size: 2.2rem;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+        .whatsapp-tooltip {
+            background: #1e2d3a;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .whatsapp-tooltip .close-tip {
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+        }
+        /* responsive */
+        @media (max-width: 900px) {
+            .nav { display: none; }
+            .menu-btn { display: block; font-size: 2rem; }
+            .hero-grid, .about-grid, .why-grid { flex-direction: column; }
+            .floating-card { position: static; margin: 1rem 0; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- header -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">ABC Dental <span>Multispeciality Clinic</span></a>
+            <div class="nav">
+                <a href="#">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#why">Why Us</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="subtitle">Welcome to ABC Multispeciality Dental Clinic</div>
+                <h2>Noida's Top Rated Dentist & Ex-AIIMS : <br>Dr. ABC Sharma</h2>
+                <p style="margin-bottom: 1.5rem;">Your Perfect Smile & Oral Health Solution With Noida's Top Rated Dentist & Ex-AIIMS : Dr. ABC Sharma. Available In Sec-121 Noida. Get Check-Up & X-Ray At Just @299/- On This Month March.</p>
+                <a href="#contact" class="btn">Book Appointment</a>
+
+                <!-- rating card -->
+                <div class="rating-card">
+                    <span class="rating-number">5.0</span>
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="review-count">Based on 228 Reviews</div>
+                        <div>Google Rating</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- corrected image source -->
+                <img src="/Basic Image/Hero-Banner.png" alt="Dr. ABC Sharma" onerror="this.src='https://placehold.co/600x400/1d6f7c/white?text=Doctor+Image'">
+                <!-- floating cards -->
+                <div class="floating-card card-1">
+                    <i class="fa-regular fa-clock"></i>
+                    <div><strong>Opening Hours</strong><br>Mon to Sat 10AM - 08:30PM</div>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <div><strong>Need Dental Services?</strong><br>Call: +91 9149113217</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- appointment / contact form section -->
+    <section id="contact" style="padding: 3rem 0;">
+        <div class="container appointment-grid">
+            <div class="appointment-form">
+                <h3 style="margin-bottom: 1.5rem;"><i class="fa-regular fa-envelope" style="color:#1d6f7c;"></i> Book Your Appointment</h3>
+                <p style="margin-bottom: 2rem;">Book your appointment today for expert dental care tailored to your needs.</p>
+                <form id="appointmentForm" onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+                    <select class="form-control" required>
+                        <option disabled selected>Select Service</option>
+                        <option>Dental Crowns & Bridges</option>
+                        <option>Root Canal Treatment</option>
+                        <option>Teeth Whitening</option>
+                        <option>Painless Extraction</option>
+                        <option>Wisdom Tooth-Pain</option>
+                        <option>Teeth Cleaning & Scaling</option>
+                        <option>Partials & Dentures</option>
+                        <option>Smile Designing</option>
+                        <option>Dental fillings</option>
+                        <option>Laser Dentistry</option>
+                        <option>Pediatric Dentistry</option>
+                        <option selected>Dental Implant</option>
+                        <option>Ceramic Veneers</option>
+                        <option>Other Services</option>
+                    </select>
+                    <input type="text" class="form-control" placeholder="Name" required>
+                    <input type="email" class="form-control" placeholder="Email" required>
+                    <input type="tel" class="form-control" placeholder="Phone" required>
+                    <button type="submit" class="btn" style="width:100%;">Send Appointment</button>
+                </form>
+            </div>
+            <div class="appointment-info" style="background-image: url('/Basic Image/appointment.png');">
+                <i class="fa-regular fa-clock" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h4 style="color:white;">Opening Hours</h4>
+                <p style="font-size: 1.2rem;">Mon to Sat 10AM - 08:30PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- about -->
+    <section id="about" style="padding: 3rem 0; background: #f5f9fc;">
+        <div class="container about-grid">
+            <div class="about-images">
+                <div class="col1">
+                    <!-- corrected image sources -->
+                    <img src="/Basic Image/appointment.png" alt="clinic" onerror="this.src='https://placehold.co/300x400/1d6f7c/white?text=Dentist'">
+                    <img src="/Basic Image/appointment.png" alt="Dr. ABC Sharma" onerror="this.src='https://placehold.co/300x200/1d6f7c/white?text=Dr.+ABC'">
+                </div>
+                <div>
+                    <img src="/Basic Image/appointment.png" alt="clinic" onerror="this.src='https://placehold.co/300x500/1d6f7c/white?text=Clinic'">
+                </div>
+            </div>
+            <div class="about-text">
+                <div class="subtitle">About Us</div>
+                <h2>Meet Noida's Most Recommended Dentist & EX-AIIMS : Dr. ABC Sharma</h2>
+                <p>Meet Dr. ABC Sharma(MDS), who’s an Endodontist (Root Canal Specialist) and Teeth Replacement Specialist (Implantologist). With Over 12+ of Expertise in Dentistry, She has treated over 12,000+ patients and transformed more than 5,000+ Patients Smiles. She was Ex-Consultant at Felix Hospital & Index Medical College. After completing her BDS & MDS Degree in 2013 & She Joined Aiims for her further practice in dentistry. With Over 200+ Positive Reviews in Google, She became the Top-Rated Dentist in Noida.</p>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check-circle"></i> Dental Crowns & Bridges</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Root Canal Treatment</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Teeth Whitening</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Painless Extraction</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Wisdom Tooth-Pain</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Teeth Cleaning & Scaling</li>
+                </ul>
+                <a href="#contact" class="btn">Book Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- why choose us -->
+    <section id="why" style="padding: 3rem 0;">
+        <div class="container why-grid">
+            <div class="why-text">
+                <div class="subtitle">Why Choose ABC Dental</div>
+                <h2>🦷 Why Choose ABC Dental for Dental Implants?</h2>
+                <p>Our clinic is easily accessible in Noida, making top-tier dental implant care just around the corner. At ABC Dental, patient safety is our top priority. We follow strict sterilization protocols and hygiene standards.</p>
+                <div class="feature-box">
+                    <h5>Expertise You Can Trust</h5>
+                    <p>Led by Dr. ABC Sharma, a seasoned dental implantologist.</p>
+                </div>
+                <div class="feature-box">
+                    <h5>Advanced Technology</h5>
+                    <p>We use the latest implantology equipment and digital diagnostics.</p>
+                </div>
+                <div class="feature-box">
+                    <h5>Personalized Care</h5>
+                    <p>Each smile is unique — we customize treatment plans.</p>
+                </div>
+                <a href="#contact" class="btn" style="margin-top:1rem;">📅 Book Appointment</a>
+            </div>
+            <div class="why-images">
+                <!-- corrected image source -->
+                <img src="/Basic Image/Hero-Banner.png" alt="treatment" style="width:100%; border-radius:20px;" onerror="this.src='https://placehold.co/400x500/1d6f7c/white?text=Why+Us'">
+            </div>
+        </div>
+    </section>
+
+    <!-- services -->
+    <section id="services" style="padding: 3rem 0; background: #f5f9fc;">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <div class="subtitle">Our Services</div>
+                <h2>Treatments Offered At ABC Multispeciality Dental Clinic</h2>
+                <p>From routine cleanings to advanced treatments, we provide complete dental care for healthy and confident smiles.</p>
+            </div>
+            <div class="services-grid">
+                <!-- these URLs are already correct from advikadental.com -->
+                <div class="service-card"><img src="https://www.advikadental.com/assets/img/service/vl-service-thumb-4.1.png" alt=""><h4>Dental Crowns & Bridges</h4><p>Restore damaged teeth with natural-looking crowns.</p></div>
+                <div class="service-card"><img src="https://www.advikadental.com/opt-in/imgs/ROOT%20CANAL%20TREATMENT.png" alt=""><h4>Root Canal Treatment</h4><p>Painless root canal therapy to save infected teeth.</p></div>
+                <div class="service-card"><img src="https://www.advikadental.com/opt-in/imgs/teeth%20whitening.png" alt=""><h4>Teeth Whitening</h4><p>Brighten your smile safely.</p></div>
+                <div class="service-card"><img src="https://www.advikadental.com/opt-in/imgs/painless%20extraction.png" alt=""><h4>Painless Extraction</h4><p>Gentle extractions.</p></div>
+                <div class="service-card"><img src="https://www.advikadental.com/opt-in/imgs/WISDOM%20TOOTH-PAIN.png" alt=""><h4>Wisdom Tooth Pain</h4><p>Safe solutions for impacted teeth.</p></div>
+                <div class="service-card"><img src="https://www.advikadental.com/opt-in/imgs/TEETH%20CLEANING%20&%20SCALING.png" alt=""><h4>Teeth Cleaning & Scaling</h4><p>Maintain healthy gums.</p></div>
+                <div class="service-card"><img src="https://www.advikadental.com/opt-in/imgs/DENTURES.png" alt=""><h4>Partials & Dentures</h4><p>Natural-looking dentures.</p></div>
+                <div class="service-card"><img src="https://www.advikadental.com/opt-in/imgs/SMILE%20DESIGNING.png" alt=""><h4>Smile Designing</h4><p>Customized cosmetic treatments.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding: 3rem 0;">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: 3rem;">
+                <div style="flex:1;">
+                    <div class="subtitle">Everything You Need to Know</div>
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div style="flex:2;">
+                    <div class="accordion-item">
+                        <div class="accordion-title" onclick="toggleAccordion(this)">What is a dental implant? <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">A dental implant is a titanium post surgically placed into the jawbone to replace the root of a missing tooth. It acts as a stable foundation for a crown, bridge, or denture.</div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-title" onclick="toggleAccordion(this)">Is the dental implant procedure painful? <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">No, the procedure is usually done under local anesthesia and is generally painless. Most patients report minimal discomfort.</div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-title" onclick="toggleAccordion(this)">How long do dental implants last? <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">With proper care and regular checkups, dental implants can last 15 years or more—often a lifetime.</div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-title" onclick="toggleAccordion(this)">Am I a candidate for dental implants? <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">If you're in good overall health, have healthy gums, and sufficient jawbone density, you're likely a good candidate. Dr. ABC Sharma will evaluate.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- map -->
+    <section style="padding: 0;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7006.5495209060555!2d77.380909!3d28.591533!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cef01b4d9f33b%3A0x4da54fce19e3c306!2sAdvika%20Multispeciality%20Dental%20Clinic%7C%20Implant%20clinic!5e0!3m2!1sen!2sin!4v1743684631050!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- testimonials -->
+    <section id="feedback" style="padding: 3rem 0; background: #f5f9fc;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="subtitle">Testimonials</div>
+                <h2>Our Happy Customers</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>“I visited ABC Dental Clinic for my dental implants. It was a painless procedure. Highly recommend.”</p>
+                    <div class="testimonial-author">
+                        <img src="https://lh3.googleusercontent.com/a-/ALV-UjVMX0GL3NoX3HEqZkY6Yc90-6ebCeB_ROvI5-Ln6artsak=w45-h45-p-rp-mo-br100" alt="" onerror="this.src='https://placehold.co/50/1d6f7c/white?text=User'">
+                        <div><strong>Ashish Raj</strong><br>1 week ago</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>“Excellent dental service, pain-free. Very professional—highly recommend ABC Dental Clinic.”</p>
+                    <div class="testimonial-author">
+                        <img src="https://lh3.googleusercontent.com/a-/ALV-UjWsV5q-NkA_gghVlHgd4ZT0sVTCpslY_gAk3FTNxuiOTQ=w45-h45-p-rp-mo-br100" alt="" onerror="this.src='https://placehold.co/50/1d6f7c/white?text=User'">
+                        <div><strong>Aman Tiwari</strong><br>2 weeks ago</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>“I came for tooth pain and got a root canal treatment. It was completely pain-free.”</p>
+                    <div class="testimonial-author">
+                        <img src="https://lh3.googleusercontent.com/a-/ALV-UjUss_HAKwjygwehvUXwsYySu0g5kZPn2_7i4ZiDP6RONs0=w45-h45-p-rp-mo-br100" alt="" onerror="this.src='https://placehold.co/50/1d6f7c/white?text=User'">
+                        <div><strong>Sonu Sharma</strong><br>3 weeks ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-logo">ABC Dental</div>
+                <p style="margin: 1rem 0;">Meet Dr. ABC Sharma(MDS), Endodontist and Implantologist with 12+ years of expertise.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 style="color:white;">Quick Links</h5>
+                <ul style="list-style:none; line-height:2.2;">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Appointment</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why">Why Choose Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 style="color:white;">Our Services</h5>
+                <ul style="list-style:none; line-height:2.2;">
+                    <li>General Dental</li>
+                    <li>Cosmetic Dental</li>
+                    <li>Dental Implants</li>
+                    <li>Root Canal Treatment</li>
+                </ul>
+            </div>
+            <div>
+                <h5 style="color:white;">Contact Us</h5>
+                <p><i class="fa-regular fa-location-dot"></i> MO -10, Opposite Hotel the Virat, Sector 121 Noida 201307</p>
+                <p><i class="fa-regular fa-phone"></i> +91 9149113217</p>
+                <p><i class="fa-regular fa-envelope"></i> info@abcdental.com</p>
+            </div>
+        </div>
+        <div class="subfooter">
+            <p>Copyright 2025 - ABC Multispeciality Dental Clinic. Design inspired by original.</p>
+        </div>
+    </footer>
+
+    <!-- floating WhatsApp button (replaced call button) -->
+    <div class="whatsapp-float" id="whatsappFloat">
+        <div class="whatsapp-tooltip" id="whatsappTooltip">
+            <span>💬 Chat on WhatsApp</span>
+            <button class="close-tip" onclick="document.getElementById('whatsappFloat').style.display='none'">×</button>
+        </div>
+        <a href="https://wa.me/919149113217" target="_blank" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // simple accordion
+        function toggleAccordion(el) {
+            const content = el.nextElementSibling;
+            const icon = el.querySelector('i');
+            content.classList.toggle('show');
+            if (content.classList.contains('show')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
